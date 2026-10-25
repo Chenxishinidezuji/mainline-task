@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "豆包当前对话导出为 Markdown",
+  "version": "0.4.2",
+  "description": "从豆包网页读取已加载的对话内容，并支持本地网站批量生成 Markdown。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0XL0iE6/Y5XLShSa5uuj0U0fXscWL5iT+a8c2Q7IAGYQZOI2p4fjsz1k6E3eAuTgWS3v/QcNhvjudLtd1NG0rktBQnSPUmy0WikoeU+BuAvIuKk8XtfZ30hxgeoLLzr2bEdE0u+R6X6W7mPiSQ1bMQgE/coH8n5hQPuahng98gyn5p1y77bQMn+8y8sExHl2ev97gxqmH0HswpLyNw1AfgKEpXPErNmgyxerRY7F0azNtTnz+bBmuWp+kkkmWAVTcA1xHbS3opo5LwpoaRF2z3qDDqOiEoCt0mLGJRj6+etTaS5ETlbZHVkhwJ5UCqkqWr9F9mUyxyH/gSl8HOJ2/QIDAQAB",
+  "permissions": ["tabs", "storage"],
+  "host_permissions": ["https://www.doubao.com/*", "https://doubao.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "externally_connectable": {
+    "matches": [
+      "https://doubao-persona-lab.mandeluda.chatgpt.site/*",
+      "https://mainline-task.vercel.app/*",
+      "https://mainline-task-mays-projects-cb56a735.vercel.app/*",
+      "http://localhost/*",
+      "http://127.0.0.1/*"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.doubao.com/*", "https://doubao.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
+

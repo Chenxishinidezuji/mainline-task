@@ -35,7 +35,7 @@ NEXT_PUBLIC_DOUBAO_EXTENSION_ID=扩展ID
 
 ## Chrome 扩展
 
-网页通过本地 Chrome 扩展读取豆包页面。安装扩展后，需要在扩展的 `manifest.json` 中将部署域名加入 `externally_connectable.matches`，再到 `chrome://extensions` 重新加载扩展。
+网页通过仓库内的 `extension/` Chrome 扩展读取豆包页面。在 `chrome://extensions` 打开开发者模式，选择“加载已解压的扩展程序”并选中该目录。部署域名已加入 `manifest.json` 的 `externally_connectable.matches`；修改后需要重新加载扩展。
 
 用户必须在同一 Chrome 浏览器中登录豆包。对话正文和生成文档保存在用户浏览器，不写入项目数据库。
 
